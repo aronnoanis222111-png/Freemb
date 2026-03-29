@@ -1,0 +1,240 @@
+:root {
+    --primary: #4e54c8;
+    --secondary: #8f94fb;
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --card-bg: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background-color: var(--bg-color); color: var(--text-color); overflow-x: hidden; }
+
+/* Header */
+header {
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    color: white; padding: 15px 20px; display: flex; justify-content: space-between;
+    align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.logo { font-size: 24px; font-weight: bold; }
+nav ul { list-style: none; display: flex; gap: 15px; }
+nav a { color: white; text-decoration: none; font-weight: 500; }
+
+/* Home Page */
+.hero {
+    background: white; text-align: center; padding: 40px 20px; margin: 20px;
+    border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.hero h1 { color: var(--primary); margin-bottom: 10px; }
+.hero p { font-size: 16px; color: #666; margin-bottom: 20px; }
+.countdown { margin-top: 15px; font-size: 18px; font-weight: bold; color: #d9534f; }
+.section-title { text-align: center; margin: 30px 0 20px; color: var(--primary); }
+
+/* Professional Live Server Status */
+.live-status {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; margin-top: 20px; padding: 8px 18px;
+    background: #eafbf1; border-radius: 20px; color: #2e7d32;
+    font-size: 14px; font-weight: 600; border: 1px solid #c8e6c9;
+}
+.pulse-dot {
+    width: 10px; height: 10px; background-color: #4caf50;
+    border-radius: 50%; box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+.offers-container {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px; padding: 0 20px 40px;
+}
+.offer-card {
+    background: var(--card-bg); padding: 20px; border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08); text-align: center;
+    border-top: 4px solid var(--primary); transition: transform 0.3s ease;
+}
+.offer-card:hover { transform: translateY(-5px); }
+.offer-card h3 { font-size: 22px; margin-bottom: 10px; color: #222; }
+.offer-card p { margin-bottom: 8px; color: #555; }
+
+.operator-tag, .operator-name {
+    display: inline-block; background: #e0e7ff; color: var(--primary);
+    padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: bold; margin-bottom: 15px;
+}
+
+.btn {
+    background: var(--primary); color: white; text-decoration: none; padding: 10px 20px;
+    font-size: 14px; border-radius: 25px; cursor: pointer; font-weight: bold;
+    display: inline-block; margin-top: 15px; border: none; transition: 0.3s;
+}
+.btn:hover { background: var(--secondary); }
+
+/* Popup */
+.live-popup {
+    position: fixed; bottom: 20px; left: 20px; background: rgba(0, 0, 0, 0.8);
+    color: white; padding: 12px 20px; border-radius: 30px; font-size: 14px;
+    opacity: 0; transform: translateY(20px); transition: all 0.5s ease; z-index: 1000;
+}
+.live-popup.show { opacity: 1; transform: translateY(0); }
+
+/* Advanced Spin & Win */
+.spin-container {
+    text-align: center; margin: 0 20px 40px; background: white; 
+    padding: 30px 10px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.wheel-box { position: relative; display: inline-block; }
+.wheel {
+    width: 250px; height: 250px; border-radius: 50%;
+    background: conic-gradient(#ff9a9e 0 60deg, #fecfef 60deg 120deg, #a1c4fd 120deg 180deg, #4e54c8 180deg 240deg, #8f94fb 240deg 300deg, #c2e9fb 300deg 360deg);
+    border: 5px solid #fff; box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    margin: 0 auto; position: relative; overflow: hidden;
+}
+.wheel-text { position: absolute; width: 100%; height: 100%; border-radius: 50%; }
+.wheel-text span {
+    position: absolute; top: 15px; left: 50%;
+    transform-origin: 50% 110px; 
+    transform: translateX(-50%) rotate(calc((var(--i) * 60deg) - 30deg));
+    font-weight: bold; color: #333; font-size: 16px;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+}
+.pointer {
+    width: 0; height: 0; border-left: 15px solid transparent;
+    border-right: 15px solid transparent; border-top: 30px solid #d9534f;
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%); z-index: 10;
+}
+.spin-btn { font-size: 18px; padding: 12px 35px; margin-top: 25px; }
+.spin-result-text { font-weight: bold; font-size: 16px; margin-bottom: 10px; }
+
+/* Comments Section */
+.comments-section {
+    max-width: 600px; margin: 0 auto 15px; background: white;
+    padding: 15px 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px;
+    width: 90%;
+}
+.comment { border-bottom: 1px solid #eee; padding-bottom: 10px; font-size: 14px; animation: fadeIn 0.5s ease-in; text-align: left;}
+.comment:last-child { border-bottom: none; }
+.c-name { font-weight: bold; color: var(--primary); }
+.c-time { font-size: 11px; color: #999; float: right; }
+.c-text { margin-top: 5px; color: #555; }
+
+/* User Comment Input Box Design */
+.add-comment-box {
+    max-width: 600px; margin: 0 auto 40px; width: 90%;
+    display: flex; gap: 10px;
+}
+.add-comment-box input {
+    flex: 1; padding: 12px 15px; border: 2px solid #ddd; 
+    border-radius: 25px; outline: none; font-size: 14px;
+    transition: border 0.3s;
+}
+.add-comment-box input:focus {
+    border-color: var(--primary);
+}
+.add-comment-box button {
+    padding: 10px 25px; background: var(--primary); color: white; 
+    border: none; border-radius: 25px; cursor: pointer; 
+    font-weight: bold; transition: 0.3s;
+}
+.add-comment-box button:hover {
+    background: var(--secondary);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Offer Page Specific */
+.center-body { text-align: center; }
+.container {
+    max-width: 500px; margin: 40px auto; background: var(--card-bg);
+    padding: 30px 20px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border-top: 5px solid var(--primary); width: 90%; text-align: center;
+}
+.operator-name { padding: 8px 15px; font-size: 14px; margin-bottom: 20px; }
+.container h2 { color: #222; margin-bottom: 15px; font-size: 28px; }
+.details { margin-bottom: 30px; font-size: 16px; color: #555; line-height: 1.8; }
+.btn-full { width: 100%; padding: 15px 30px; font-size: 18px; }
+
+/* Unlock Steps UI */
+.unlock-steps { margin: 25px 0; text-align: left; }
+.step { display: flex; align-items: center; margin-bottom: 15px; color: #888; font-weight: bold; }
+.step.active { color: var(--primary); }
+.step-num { 
+    background: #eee; color: #888; width: 30px; height: 30px; 
+    border-radius: 50%; display: flex; justify-content: center; 
+    align-items: center; margin-right: 15px; font-size: 14px; 
+}
+.step.active .step-num { background: var(--primary); color: white; box-shadow: 0 0 10px rgba(78, 84, 200, 0.4); }
+
+.input-group { 
+    display: flex; align-items: center; background: #f9f9f9; 
+    border: 2px solid #ddd; border-radius: 8px; overflow: hidden; margin-bottom: 20px;
+}
+.prefix { background: #eee; padding: 12px 15px; font-weight: bold; color: #555; border-right: 1px solid #ddd; }
+.input-group input { border: none; padding: 12px; font-size: 16px; outline: none; width: 100%; background: transparent; }
+
+.progress-box { display: none; margin-top: 20px; }
+.progress-bar { width: 100%; background: #ddd; border-radius: 10px; overflow: hidden; margin-top: 10px; }
+.progress-fill { height: 15px; width: 0%; background: #4caf50; transition: width 0.5s ease; }
+.status-text { margin-top: 10px; font-size: 14px; color: #666; font-weight: bold; }
+.back-link { display: inline-block; margin-top: 20px; color: var(--primary); text-decoration: none; font-weight: bold; }
+
+/* FAQ Page Specific */
+.faq-container { max-width: 600px; margin: 40px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); width: 90%; }
+.faq-item { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+.faq-item:last-child { border-bottom: none; }
+.faq-q { font-weight: bold; color: var(--primary); font-size: 18px; margin-bottom: 8px; }
+.faq-a { color: #555; line-height: 1.6; font-size: 15px; }
+
+/* ==========================================
+   Expired Offer Gamification Styles
+   ========================================== */
+
+/* Make the entire card grayscale and slightly transparent */
+.offer-card.expired {
+    filter: grayscale(100%);
+    opacity: 0.75;
+    position: relative;
+    pointer-events: none; /* Prevents any interaction with the card */
+}
+
+/* Red "Closed" Badge at the top right */
+.closed-badge {
+    position: absolute;
+    top: 15px;
+    right: -10px;
+    background: #d9534f;
+    color: white;
+    padding: 5px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transform: rotate(15deg);
+    z-index: 10;
+}
+
+/* Disabled button styling */
+.btn.disabled {
+    background: #9e9e9e;
+    color: #e0e0e0;
+    cursor: not-allowed;
+    box-shadow: none;
+    border: none;
+}
+.btn.disabled:hover {
+    background: #9e9e9e;
+    transform: none;
+}
+
+@media (max-width: 768px) {
+    nav ul { display: none; }
+    .live-popup { left: 50%; transform: translateX(-50%) translateY(20px); width: 90%; text-align: center; }
+    .live-popup.show { transform: translateX(-50%) translateY(0); }
+}

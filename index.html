@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeMB Hub - Claim Your Data</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">FreeMB Hub</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Get Free Data Packs Today</h1>
+        <p>Claim up to 10GB Internet Bonus easily.</p>
+        <div class="countdown" id="countdown">Offer ends in: 00:14:29</div>
+        
+        <div class="live-status">
+            <span class="pulse-dot"></span>
+            <span id="live-users">142</span> Active Users Online
+        </div>
+    </div>
+
+    <h2 class="section-title" id="offers">Popular Data Offers</h2>
+    <div class="offers-container" id="offers-container">
+        </div>
+
+    <h2 class="section-title">🎁 Daily Spin & Win</h2>
+    <div class="spin-container">
+        <div class="wheel-box">
+            <div class="pointer"></div>
+            <div class="wheel" id="wheel">
+                <div class="wheel-text">
+                    <span style="--i:1;">100MB</span>
+                    <span style="--i:2;">Try Again</span>
+                    <span style="--i:3;">500MB</span>
+                    <span style="--i:4; color: white;">2GB</span>
+                    <span style="--i:5; color: white;">50MB</span>
+                    <span style="--i:6;">1GB</span>
+                </div>
+            </div>
+        </div>
+        <br>
+        <button class="btn spin-btn" id="spin-btn" onclick="spinWheel()">Spin Now</button>
+        
+        <div id="spin-result-box" style="display: none; margin-top: 15px;">
+            <p id="spin-result" class="spin-result-text"></p>
+            <a href="#" id="claim-spin-btn" class="btn" style="background: #4caf50; display: none;">Claim Reward Now</a>
+        </div>
+    </div>
+
+    <h2 class="section-title">💬 Live User Feedback</h2>
+    
+    <div class="comments-section" id="comments-section">
+        </div>
+    
+    <div class="add-comment-box">
+        <input type="text" id="user-comment-input" placeholder="Write your comment here...">
+        <button id="submit-comment-btn" onclick="submitUserComment()">Post</button>
+    </div>
+
+    <div class="live-popup" id="live-popup">
+        <span id="popup-text">Rahim from Dhaka just unlocked 10GB</span>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

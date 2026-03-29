@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Offer - FreeMB Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="center-body">
+
+    <header>
+        <div class="logo">FreeMB Hub</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div id="offer-operator" class="operator-name">Loading...</div>
+        <h2 id="offer-title">Loading Offer...</h2>
+        
+        <div class="details">
+            <p><strong>Validity:</strong> <span id="offer-validity">...</span></p>
+            <p><strong>Unlock Method:</strong> <span id="offer-type">...</span></p>
+        </div>
+
+        <div class="unlock-steps">
+            <div class="step active" id="step1">
+                <span class="step-num">1</span>
+                <p>Enter Details</p>
+            </div>
+            <div class="step" id="step2">
+                <span class="step-num">2</span>
+                <p>Activation</p>
+            </div>
+            <div class="step" id="step3">
+                <span class="step-num">3</span>
+                <p>Reward Sent</p>
+            </div>
+        </div>
+
+        <form name="Claim-Offer-Form" id="claim-form" method="POST" onsubmit="startClaimProcess(event)">
+            <div class="input-group" id="name-input-section">
+                <span class="prefix" style="padding: 12px 18px;">Name</span>
+                <input type="text" name="userName" id="user-name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="input-group" id="number-input-section">
+                <span class="prefix">+88</span>
+                <input type="tel" name="phone" id="user-phone" placeholder="01XXXXXXXXX" maxlength="11" minlength="11" pattern="^01[0-9]{9}$" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+            </div>
+            
+            <button type="submit" class="btn btn-full" id="claim-btn">Claim Now</button>
+        </form>
+
+        <div class="progress-box" id="progress-box" style="display: none;">
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="status-text" id="status-text">Processing...</div>
+        </div>
+
+        <div id="share-section" style="display: none; text-align: center; margin-top: 20px;">
+            <h3 style="color: var(--primary); margin-bottom: 10px;">Final Step: Activate Your Reward</h3>
+            <p style="color: #555; margin-bottom: 20px; font-size: 15px;">To complete the delivery of your data pack, please share this offer with 5 friends or groups.</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="btn" style="background: #25D366; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="shareOnWhatsApp()">
+                    Share on WhatsApp
+                </button>
+
+                <button class="btn" style="background: #0084FF; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;" onclick="shareOnMessenger()">
+                    Share on Messenger
+                </button>
+            </div>
+            
+            <p id="share-status" style="margin-top: 15px; font-weight: bold; color: #666;"></p>
+        </div>
+
+        <div id="final-success-section" style="display: none; text-align: center; margin-top: 20px;">
+            <h3 style="color: #4caf50; margin-bottom: 10px;">🎉 Activation Complete!</h3>
+            <p style="color: #555; margin-bottom: 20px; font-size: 15px;">Your data pack is being sent to your number. Please wait for the confirmation SMS.</p>
+            <button class="btn" style="background: var(--primary); width: 100%;" onclick="window.location.href='index.html'">Finish</button>
+        </div>
+
+        <br>
+        <a href="index.html" class="back-link" id="back-btn">← Back to Home</a>
+    </div>
+
+    <script src="offer.js"></script>
+</body>
+</html>
